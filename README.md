@@ -1,44 +1,25 @@
-# HH Goa 2026 — Final Builder ID Generator v4
+# HH Goa 2026 — Final Builder ID Generator v6
 
-Mobile-first final version.
+## X sharing fix
 
-## Flow
+The Share to X button now uses the official X Tweet Web Intent:
 
-1. Upload a photo.
-2. Enter name, stack/role and builder mode.
-3. Builder title is auto-generated.
-4. Generate one geometric HH Goa 2026 Builder ID.
-5. Download the PNG.
-6. Share to X with #FrameInGoa.
+`https://x.com/intent/tweet`
 
-## Mobile UX
+instead of the unsupported `/intent/post` route. X's current documentation lists `/intent/tweet` as the Tweet Web Intent and says Web Intents are mobile-web friendly and can use native iOS/Android app handlers when installed.
 
-- Responsive layout from 320px phones to desktop.
-- Large touch-friendly upload zone.
-- 16px form controls to prevent iOS Safari zoom.
-- Single-column detail form on phones.
-- Sticky Generate button near the bottom of the screen.
-- Safe-area padding for iPhone home indicators.
-- Large full-width Download and Share buttons.
-- Generated image scales to the phone width.
-- No separate native app is required.
+The generated result still has a public share page with Open Graph/X image metadata, so the generated graphic can appear as the link preview in the post. A web intent does not directly upload/attach a local PNG; doing that would require an authenticated X media upload flow. The link-preview approach preserves the task's no-signup/no-login requirement for the generator itself.
 
-## Local run
+## Run
 
 ```powershell
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`.
+Open http://127.0.0.1:5000
 
-To test from a phone on the same Wi-Fi, run the server on `0.0.0.0` (already configured), find the PC's IPv4 address with `ipconfig`, then open:
-
-`http://YOUR-PC-IP:5000`
-
-## Production
-
-Deploy the Flask app to Render with:
+## Render
 
 Build:
 `pip install -r requirements.txt`
@@ -46,8 +27,4 @@ Build:
 Start:
 `gunicorn app:app --workers 2 --threads 4 --timeout 60`
 
-Set `PUBLIC_BASE_URL` to the public HTTPS URL so X can resolve the share page and its OG image.
-
-## Note
-
-The visual frame is an original geometric implementation inspired by the supplied reference. Use official HH Goa logo/brand assets only if you have permission to use them.
+Set `PUBLIC_BASE_URL` to the public HTTPS Render URL.

@@ -12,11 +12,9 @@ import pillow_heif
 
 pillow_heif.register_heif_opener()
 
-# ============================================================
 # HH GOA 2026 — FRAME / BUILDER ID GENERATOR
 # Unified flow:
 # photo -> details -> one-click Builder ID
-# ============================================================
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
@@ -71,9 +69,7 @@ VIBE_TITLES = {
 }
 
 
-# ============================================================
 # WEB UI
-# ============================================================
 
 HOME_HTML = r"""
 <!doctype html>
@@ -503,9 +499,9 @@ input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(205,
       <div class="result-img"><img id="resultImage" alt="Generated HH Goa 2026 Builder ID"></div>
       <div class="row" style="margin-top:12px">
         <a class="btn lime" id="download">↓ DOWNLOAD</a>
-        <a class="btn dark" id="share" target="_blank" rel="noopener">𝕏 SHARE TO X</a>
+        <a class="btn dark twitter-intent" id="share" target="_blank" rel="noopener">𝕏 SHARE TO X</a>
       </div>
-      <div class="share-note">Tip: on your phone, use your browser menu → “Add to Home Screen” for an app-like shortcut. The share link uses the generated image as its Open Graph / X preview.</div>
+      <div class="share-note">X Share opens the X Tweet composer with the caption prefilled. The generated image is shared through its public preview link.</div>
     </div>
   </section>
 
@@ -589,6 +585,7 @@ document.getElementById('generate').onclick=async()=>{
   }catch(e){st.textContent=e.message;st.style.color='#ff8b73'}
 };
 </script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>
 """
@@ -622,9 +619,7 @@ a{display:inline-block;margin-top:14px;padding:14px 20px;border-radius:12px;back
 """
 
 
-# ============================================================
 # IMAGE GENERATION
-# ============================================================
 
 def get_font(size, bold=False):
     paths = [
@@ -801,10 +796,7 @@ def draw_geometric_frame(photo,name,stack,vibe,title):
 
     return canvas.convert("RGB")
 
-
-# ============================================================
 # STORAGE / X SHARE
-# ============================================================
 
 def save_image(image,title):
     token=uuid.uuid4().hex
@@ -824,7 +816,7 @@ def payload(token,title):
     image=public_url("image",token=token)
     download=public_url("download",token=token)
     caption=f"Goa, I'm in. 🌴⚡ {title} #FrameInGoa"
-    x="https://x.com/intent/post?text="+quote(caption)+"&url="+quote(share,safe="")
+    x="https://x.com/intent/tweet?text="+quote(caption)+"&url="+quote(share,safe="")
     return {"image_url":image,"download_url":download,"share_url":share,"x_url":x}
 
 
@@ -835,9 +827,7 @@ def get_path(token):
     return p
 
 
-# ============================================================
 # ROUTES
-# ============================================================
 
 @app.get("/")
 def home():
