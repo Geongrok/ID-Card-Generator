@@ -12,9 +12,11 @@ import pillow_heif
 
 pillow_heif.register_heif_opener()
 
+# ============================================================
 # HH GOA 2026 — FRAME / BUILDER ID GENERATOR
 # Unified flow:
 # photo -> details -> one-click Builder ID
+# ============================================================
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
@@ -69,7 +71,9 @@ VIBE_TITLES = {
 }
 
 
+# ============================================================
 # WEB UI
+# ============================================================
 
 HOME_HTML = r"""
 <!doctype html>
@@ -618,7 +622,9 @@ a{display:inline-block;margin-top:14px;padding:14px 20px;border-radius:12px;back
 """
 
 
+# ============================================================
 # IMAGE GENERATION
+# ============================================================
 
 def get_font(size, bold=False):
     paths = [
@@ -796,7 +802,9 @@ def draw_geometric_frame(photo,name,stack,vibe,title):
     return canvas.convert("RGB")
 
 
+# ============================================================
 # STORAGE / X SHARE
+# ============================================================
 
 def save_image(image,title):
     token=uuid.uuid4().hex
@@ -827,7 +835,9 @@ def get_path(token):
     return p
 
 
+# ============================================================
 # ROUTES
+# ============================================================
 
 @app.get("/")
 def home():
