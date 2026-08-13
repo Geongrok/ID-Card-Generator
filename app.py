@@ -466,11 +466,11 @@ input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(205,
       <div class="details">
         <div class="field">
           <label>Full name</label>
-          <input id="name" maxlength="38" placeholder="e.g. Pranav Nanda">
+          <input id="name" maxlength="38" placeholder="e.g. Aarav Patel">
         </div>
         <div class="field">
           <label>Stack / role</label>
-          <input id="stack" maxlength="48" placeholder="e.g. Aerospace Engineer">
+          <input id="stack" maxlength="48" placeholder="e.g. Frontend Developer">
         </div>
         <div class="field">
           <label>Builder mode</label>
